@@ -36,6 +36,22 @@ node --test
 - Qwap router checked by default: `0x59Ca63b6C1e0B42377edB27d93AA9c1a211f1cb1`
 - Demo: https://lyantran.github.io/qms-quantum-shield/
 
+## QMS Testnet registry
+Quantum Shield now includes `QuantumShieldRegistry`, an immutable and custody-free contract for public Shield report attestations. It stores only a SHA-256 report hash, subject, spender, score, verdict and observed QMS block. It never holds tokens and never requests an approval.
+
+Deployment is intentionally wallet-signed by the project owner from the demo:
+1. Open the demo and connect Rabby on QMS Testnet.
+2. Choose **Deploy registry on QMS** and review the Rabby popup.
+3. After the receipt, choose **Publish Shield attestation** and sign once more.
+4. Use **Read registry** to verify the contract code, attestation count and latest record from live RPC.
+
+Contract source: `contracts/QuantumShieldRegistry.sol`
+Compiled artifact and ABI: `deployment/QuantumShieldRegistry.json`
+Compiler: Solidity 0.8.28, optimizer 200 runs, Cancun
+Creation bytecode hash: `0xa28e7ac56ad5e9775d17da07278a46fa2491d5e150cb4402fb2d737ffbc98763`
+Live RPC simulation on 2026-12-23: deployment estimate 610,518 gas at about 0.1 gwei, roughly 0.000061 testnet QMS.
+Deployment status: prepared and simulated, awaiting owner Rabby signature. No mainnet funds are used.
+
 ## Roadmap
 Pool depth and price impact simulator for Qwap QMS/USDC, one-click revoke guidance, post-quantum signature status panel when QMS exposes it, stuck-tx alerts.
 

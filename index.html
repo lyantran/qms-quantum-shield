@@ -5,7 +5,7 @@
 <button id="connect">Connect Rabby</button></header>
 <main>
 <section class="hero"><div><p class="eyebrow">POST-QUANTUM DEFI, MADE LEGIBLE</p><h1>See the risk<br>before you sign.</h1>
-<p class="lead">Live QMS telemetry, wallet scan, allowance risk scoring, tx history and pending-swap forensics — one read-only signing console built for Qwap.</p>
+<p class="lead">Live QMS telemetry, wallet scan, allowance risk scoring, tx history and pending-swap forensics — one signing console built for Qwap, with optional onchain attestations on QMS.</p>
 <div class="actions"><button id="refresh">↻ Refresh live chain</button><button id="copyReport">Copy last report</button><a href="https://testnet.qwap.xyz/" target="_blank" rel="noreferrer">Open Qwap ↗</a></div></div>
 <div class="shield"><div class="ring r1"></div><div class="ring r2"></div><div class="core"><span id="score">—</span><small>SHIELD SCORE</small></div></div></section>
 
@@ -36,6 +36,10 @@
 <label>Blocks to scan (50 to 2000)<input id="span" type="number" value="400" min="50" max="2000"></label>
 <button id="history">Scan history</button><pre id="histOut">History appears here.</pre></article>
 </section>
+<section class="panel proof"><h2>QMS onchain proof</h2><p>Deploy the custody-free QuantumShieldRegistry to QMS Testnet, then publish the hash of your current Shield report. The contract stores public risk metadata only. It never holds tokens and never asks for an approval.</p>
+<label>Registry contract<input id="registry" spellcheck="false" placeholder="Deploy below, or paste 0x… contract"></label>
+<div class="actions"><button id="deployRegistry">Deploy registry on QMS</button><button id="publishAttestation">Publish Shield attestation</button><button id="readRegistry">Read registry</button></div>
+<pre id="registryOut">Not deployed from this browser yet. Your Rabby signature is required for deployment and for each attestation. Testnet QMS only.</pre></section>
 <section class="panel"><h2>Signing checklist</h2><div class="checks" id="checks"></div></section>
 <section class="panel"><h2>Why QMS?</h2><p>QMS brings post-quantum security to an EVM chain. Quantum Shield is the user-facing layer: it translates chain state, router allowances and pending swaps into a single pre-signing verdict, so quantum-safe infrastructure also feels safe to use.</p>
 <p class="muted">Testnet only. No seed phrase, no custody, no unlimited approval is ever requested by this app.</p></section>
