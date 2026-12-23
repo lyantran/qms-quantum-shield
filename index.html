@@ -5,8 +5,8 @@
 <button id="connect">Connect Rabby</button></header>
 <main>
 <section class="hero"><div><p class="eyebrow">POST-QUANTUM DEFI, MADE LEGIBLE</p><h1>See the risk<br>before you sign.</h1>
-<p class="lead">Live QMS Testnet telemetry, pending-transaction forensics, exact-allowance checks and liquidity exposure — in one signing console built for Qwap.</p>
-<div class="actions"><button id="refresh">↻ Refresh live chain</button><a href="https://testnet.qwap.xyz/" target="_blank" rel="noreferrer">Open Qwap ↗</a></div></div>
+<p class="lead">Live QMS telemetry, wallet scan, allowance risk scoring, tx history and pending-swap forensics — one read-only signing console built for Qwap.</p>
+<div class="actions"><button id="refresh">↻ Refresh live chain</button><button id="copyReport">Copy last report</button><a href="https://testnet.qwap.xyz/" target="_blank" rel="noreferrer">Open Qwap ↗</a></div></div>
 <div class="shield"><div class="ring r1"></div><div class="ring r2"></div><div class="core"><span id="score">—</span><small>SHIELD SCORE</small></div></div></section>
 
 <section class="grid stats">
@@ -21,13 +21,21 @@
 <div class="row"><input id="tx" spellcheck="false" value="0x1830ef756719345f079a91ed1670025e61daa9131d9076c6a6542c6634495932"><button id="checkTx">Inspect</button></div>
 <pre id="txOut">Ready.</pre></article>
 
-<article class="panel"><h2>Allowance guard</h2><p>Check a token allowance before approving. Exact-amount approvals pass; unlimited allowances are flagged red.</p>
+<article class="panel"><h2>Allowance guard</h2><p>Reads symbol, decimals, balance and allowance, then scores SAFE to CRITICAL against your real balance.</p>
 <label>Token contract<input id="token" spellcheck="false" placeholder="0x… token"></label>
 <label>Spender / router<input id="spender" spellcheck="false" value="0x59Ca63b6C1e0B42377edB27d93AA9c1a211f1cb1"></label>
 <button id="checkAllowance">Check allowance</button><pre id="allowOut">Connect Rabby or paste a wallet below.</pre>
-<label>Wallet to inspect<input id="owner" spellcheck="false" placeholder="0x… wallet"></label></article>
+</article>
 </section>
 
+<section class="grid two">
+<article class="panel"><h2>Wallet scan</h2><p>Real RPC check for any wallet: balance, nonce, pending nonce and EOA vs smart account. No signing.</p>
+<label>Wallet to inspect<input id="owner" spellcheck="false" placeholder="0x… wallet"></label>
+<button id="scanWallet">Scan wallet</button><pre id="walletOut">Connect Rabby or paste a wallet.</pre></article>
+<article class="panel"><h2>Recent tx history</h2><p>Scans recent QMS blocks live for this wallet and decodes swap, approve and liquidity methods.</p>
+<label>Blocks to scan (50 to 2000)<input id="span" type="number" value="400" min="50" max="2000"></label>
+<button id="history">Scan history</button><pre id="histOut">History appears here.</pre></article>
+</section>
 <section class="panel"><h2>Signing checklist</h2><div class="checks" id="checks"></div></section>
 <section class="panel"><h2>Why QMS?</h2><p>QMS brings post-quantum security to an EVM chain. Quantum Shield is the user-facing layer: it translates chain state, router allowances and pending swaps into a single pre-signing verdict, so quantum-safe infrastructure also feels safe to use.</p>
 <p class="muted">Testnet only. No seed phrase, no custody, no unlimited approval is ever requested by this app.</p></section>
